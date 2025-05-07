@@ -5,7 +5,7 @@ from torch.utils.data import Dataset
 from torchvision import transforms
 from PIL import Image
 from tqdm import tqdm
-from bcnn import SimpleBaseline
+from bcnn.train import SimpleBaseline
 
 # ========================
 # Device and Model Setup

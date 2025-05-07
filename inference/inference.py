@@ -5,7 +5,7 @@ import json
 import os
 import torch
 import torchvision.transforms as transforms
-from bcnn import SimpleBaseline
+from bcnn.train import SimpleBaseline
 
 # ========================
 # Device and Model Setup
