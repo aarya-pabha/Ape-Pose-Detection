@@ -14,6 +14,9 @@ Accurate pose estimation in non-human primates offers a powerful, non-invasive t
 
 The [OpenApePose](https://www.kaggle.com/datasets/shubhamm1729/openapepose-medium/data) dataset is used for training and evaluation. It consists of annotated ape images with 16 keypoints per individual and is split into training, validation, and test sets.
 
+## Models
+Trained models are available at the following link: [Models](https://indiana-my.sharepoint.com/personal/ampabha_iu_edu/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fampabha%5Fiu%5Fedu%2FDocuments%2FCV%20Project&ga=1)
+
 ## Training
 
 To train a model:
