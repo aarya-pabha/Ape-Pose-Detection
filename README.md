@@ -48,13 +48,13 @@ Follow these steps to train, evaluate, and run inference on the model:
    ```bash
    python inference/inference.py
 
-# ViTPose+ Fine-Tuning on OpenApePose Dataset
+## ViTPose+ Fine-Tuning on OpenApePose Dataset
 
-## Overview
+### Overview
 
 The Jupyter notebook (`vitpose-model-ape-dataset.ipynb`) demonstrates how to fine-tune the `usyd-community/vitpose-plus-base` model from Hugging Face Transformers for keypoint detection on the OpenApePose dataset. It includes steps for data preparation, model loading, training, validation (using PCK metric), checkpoint saving, and visualizing predictions on test images.
 
-## Prerequisites
+### Prerequisites
 
 1.  **Environment:** The notebook was made on a GPU enabled internet turned on Kaggle environment so run it on that.
 2.  **Libraries:** Install the required libraries by running the second cell in the notebook:
@@ -78,7 +78,7 @@ The Jupyter notebook (`vitpose-model-ape-dataset.ipynb`) demonstrates how to fin
     ```
     * Make sure the `dataset_input_dir` variable in Cell 2 points to the correct base directory (`/kaggle/input/openapepose-medium/data_refined_medium` in the notebook).
 
-## Setup (Cells 1 & 2)
+### Setup (Cells 1 & 2)
 
 1.  **Run Cell 1:** This imports necessary libraries and sets up the device (GPU or CPU).
 2.  **Run Cell 2:** This cell defines crucial paths and parameters:
@@ -86,15 +86,15 @@ The Jupyter notebook (`vitpose-model-ape-dataset.ipynb`) demonstrates how to fin
     * Adjust `NUM_EPOCHS`, `BATCH_SIZE`, `LEARNING_RATE` if needed.
     * `output_dir` specifies where trained model checkpoints will be saved (`/kaggle/working/vitpose-plus-oap-finetuned` by default).
 
-## Data Preparation (Cell 3)
+### Data Preparation (Cell 3)
 
 * **Run Cell 3:** This cell loads the `VitPoseImageProcessor`, defines the `OAPJSONPoseDataset` class for loading annotations and images, generates target heatmaps, creates PyTorch Datasets (`train_dataset`, `val_dataset`, `test_dataset`), and sets up the DataLoaders (`train_dataloader`, `val_dataloader`, `test_dataloader`).
 
-## Model Loading (Cell 4)
+### Model Loading (Cell 4)
 
 * **Run Cell 4:** This loads the pre-trained `VitPoseForPoseEstimation` model, modifies its head for the `NUM_KEYPOINTS` (16 for OpenApePose), wraps it with `nn.DataParallel` if multiple GPUs are detected, and moves it to the appropriate device.
 
-## Training (Cells 5 & 6)
+### Training (Cells 5 & 6)
 
 1.  **Run Cell 5:** Defines the optimizer (AdamW) and loss function (MSELoss). It also defines the `calculate_pck` function used for evaluation during training and validation.
 2.  **Run Cell 6:** Executes the main training loop:
@@ -105,7 +105,7 @@ The Jupyter notebook (`vitpose-model-ape-dataset.ipynb`) demonstrates how to fin
         * Saves a model checkpoint (`.pth` file containing the model's `state_dict`) to the `output_dir` after each epoch.
     * Ensure you have enough disk space in `/kaggle/working/` (or adjust `output_dir`) for the checkpoints.
 
-## Evaluation & Visualization (Cell 7)
+### Evaluation & Visualization (Cell 7)
 
 This cell allows you to load a trained checkpoint and visualize its predictions on a specific image from the test set. **It can be run independently without training**, provided the necessary variables from Cells are initialzed up till cell 5 and you have loaded a compatible .pth model checkpoint.
 
